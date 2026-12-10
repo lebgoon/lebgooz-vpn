@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tui-backdrop {
+  background-color: #0b0e17;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 32% 48%, rgba(28, 59, 173, 0.42) 0%, rgba(16, 29, 86, 0.24) 48%, transparent 78%),
+    radial-gradient(ellipse 46% 42% at 62% 28%, rgba(36, 98, 224, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 35% 40% at 14% 85%, rgba(126, 28, 63, 0.14) 0%, transparent 70%);
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}

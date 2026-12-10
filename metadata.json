@@ -1,0 +1,6 @@
+{
+  "name": "LEBGOON VPN",
+  "description": "System-wide Firefox VPN to TUN terminal client with interactive pixel Natsuki TUI, cross-platform installers, and lebgooz CLI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

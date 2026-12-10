@@ -1,0 +1,40 @@
+name: Release LEBGOON VPN
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build cross-platform release artifacts
+        run: python3 scripts/build_releases.py
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            public/releases/lebgooz-setup-win64.exe
+            public/releases/lebgooz-install.ps1
+            public/releases/lebgooz-install.cmd
+            public/releases/lebgooz_1.4.0_amd64.deb
+            public/releases/lebgooz-1.4.0-macos-universal.tar.gz
+            public/releases/lebgooz-install-macos.sh
+            public/releases/lebgooz.py
+            public/releases/lebgooz-v1.4.0-all-platforms.tar.gz
+            public/releases/SHA256SUMS.txt
+          generate_release_notes: true
